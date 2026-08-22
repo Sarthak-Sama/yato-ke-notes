@@ -24,9 +24,13 @@ export class DrizzlePostRepository implements PostRepository {
     return (await this.findBySlug(slug)) !== null;
   }
 
-  async create(data: CreatePostData): Promise<PostRecord> {
-    const [post] = await this.database.insert(posts).values(data).returning();
-    return post;
+  async create(data: CreatePostData): Promise<PostRecord | null> {
+    const [post] = await this.database
+      .insert(posts)
+      .values(data)
+      .onConflictDoNothing({ target: posts.slug })
+      .returning();
+    return post ?? null;
   }
 
   async update(id: string, data: UpdatePostData): Promise<PostRecord | null> {

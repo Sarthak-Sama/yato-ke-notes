@@ -26,7 +26,11 @@ export class InMemoryPostRepository implements PostRepository {
     return (await this.findBySlug(slug)) !== null;
   }
 
-  async create(data: CreatePostData): Promise<PostRecord> {
+  async create(data: CreatePostData): Promise<PostRecord | null> {
+    if ([...this.posts.values()].some((post) => post.slug === data.slug)) {
+      return null;
+    }
+
     this.idSequence += 1;
     const now = new Date();
     const post: PostRecord = {

@@ -28,4 +28,14 @@ describe("PostService", () => {
     await service.delete(post.id, "DELETE");
     await expect(service.findById(post.id)).resolves.toBeNull();
   });
+
+  it("retries an atomic slug conflict from concurrent creates", async () => {
+    const service = new PostService(new InMemoryPostRepository());
+    const posts = await Promise.all([
+      service.create({ title: "Concurrent notes", markdown: "First" }),
+      service.create({ title: "Concurrent notes", markdown: "Second" }),
+    ]);
+
+    expect(posts.map((post) => post.slug).sort()).toEqual(["concurrent-notes", "concurrent-notes-2"]);
+  });
 });

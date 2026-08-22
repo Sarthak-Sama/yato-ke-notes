@@ -33,15 +33,21 @@ export class PostService {
 
   async create(rawInput: unknown): Promise<PostRecord> {
     const input = postInputSchema.parse(rawInput);
-    const slug = await createUniqueSlug(input.title, (candidate) => this.repository.slugExists(candidate));
 
-    return this.repository.create({
-      slug,
-      title: input.title,
-      excerpt: input.excerpt ?? null,
-      markdown: input.markdown,
-      publishedAt: new Date(),
-    });
+    while (true) {
+      const slug = await createUniqueSlug(input.title, (candidate) => this.repository.slugExists(candidate));
+      const post = await this.repository.create({
+        slug,
+        title: input.title,
+        excerpt: input.excerpt ?? null,
+        markdown: input.markdown,
+        publishedAt: new Date(),
+      });
+
+      if (post) {
+        return post;
+      }
+    }
   }
 
   async update(id: string, rawInput: unknown): Promise<PostRecord> {

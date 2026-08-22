@@ -21,7 +21,7 @@ export interface PostRepository {
   findById(id: string): Promise<PostRecord | null>;
   findBySlug(slug: string): Promise<PostRecord | null>;
   slugExists(slug: string): Promise<boolean>;
-  create(data: CreatePostData): Promise<PostRecord>;
+  create(data: CreatePostData): Promise<PostRecord | null>;
   update(id: string, data: UpdatePostData): Promise<PostRecord | null>;
   delete(id: string): Promise<boolean>;
 }
