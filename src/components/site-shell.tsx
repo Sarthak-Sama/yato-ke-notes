@@ -14,7 +14,7 @@ export function SiteShell({ children, owner = false }: SiteShellProps) {
           className="group inline-flex items-baseline gap-2 rounded-sm text-[#252924] outline-none focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf]"
         >
           <span className="text-xl font-semibold tracking-[-0.025em] sm:text-2xl">Yato&apos;s Notes</span>
-          <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#69705f]">
+          <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#596052]">
             {owner ? "desk" : "field log"}
           </span>
         </Link>
@@ -32,7 +32,7 @@ export function SiteShell({ children, owner = false }: SiteShellProps) {
       {children}
       <footer className="mx-auto mt-20 w-full max-w-5xl px-5 pb-10 sm:px-8">
         <div className="h-px w-full rotate-[0.15deg] bg-[#8b8d7a]/45" />
-        <p className="pt-5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#74796d]">
+        <p className="pt-5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5f6659]">
           Notes kept with care
         </p>
       </footer>

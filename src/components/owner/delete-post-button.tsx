@@ -1,23 +1,56 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { deletePost } from "@/app/actions/posts";
+import { shouldCloseDialogForKey, wrappedDialogFocusIndex } from "@/lib/keyboard-navigation";
 
 export function DeletePostButton({ id, title }: { id: string; title: string }) {
   const router = useRouter();
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [confirmation, setConfirmation] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
-  function close() {
+  const close = useCallback(() => {
     if (pending) return;
     setOpen(false);
     setConfirmation("");
     setError("");
     window.requestAnimationFrame(() => triggerRef.current?.focus());
+  }, [pending]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handleDocumentKeyDown(event: KeyboardEvent) {
+      if (shouldCloseDialogForKey(event.key)) {
+        event.preventDefault();
+        close();
+      }
+    }
+
+    document.addEventListener("keydown", handleDocumentKeyDown);
+    return () => document.removeEventListener("keydown", handleDocumentKeyDown);
+  }, [close, open]);
+
+  function containFocus(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.key !== "Tab" || !dialogRef.current) return;
+
+    const focusable = Array.from(
+      dialogRef.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+    const activeIndex = focusable.indexOf(document.activeElement as HTMLElement);
+    const nextIndex = wrappedDialogFocusIndex(activeIndex, focusable.length, event.shiftKey);
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      focusable[nextIndex]?.focus();
+    }
   }
 
   async function remove() {
@@ -47,17 +80,17 @@ export function DeletePostButton({ id, title }: { id: string; title: string }) {
       {open ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-[#272b27]/50 px-5" onMouseDown={(event) => event.target === event.currentTarget && close()}>
           <section
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby={`delete-${id}`}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") close();
-            }}
+            aria-describedby={`delete-description-${id}`}
+            onKeyDown={containFocus}
             className="w-full max-w-md rotate-[-0.2deg] border border-[#696f60] bg-[#f4efe2] p-6 shadow-[7px_8px_0_rgba(43,47,42,0.2)] sm:p-8"
           >
             <p className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#934833]">Permanent action</p>
             <h2 id={`delete-${id}`} className="mt-3 text-2xl font-semibold tracking-[-0.025em]">Delete “{title}”?</h2>
-            <p className="mt-4 leading-7 text-[#5c6258]">This cannot be undone. Type <strong className="font-sans text-sm text-[#3a4038]">DELETE</strong> to confirm.</p>
+            <p id={`delete-description-${id}`} className="mt-4 leading-7 text-[#5c6258]">This cannot be undone. Type <strong className="font-sans text-sm text-[#3a4038]">DELETE</strong> to confirm.</p>
             <label htmlFor={`confirmation-${id}`} className="sr-only">Type DELETE to confirm</label>
             <input
               id={`confirmation-${id}`}

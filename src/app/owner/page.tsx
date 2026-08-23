@@ -40,7 +40,7 @@ export default async function OwnerDashboardPage() {
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">Published notes with edit and delete controls</caption>
               <thead>
-                <tr className="border-b-2 border-[#747b68]/50 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#6e7566]">
+                <tr className="border-b-2 border-[#747b68]/50 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#596052]">
                   <th scope="col" className="pb-3 pr-4 sm:pr-6">Note</th>
                   <th scope="col" className="hidden pb-3 pr-6 sm:table-cell">Published</th>
                   <th scope="col" className="pb-3 text-right">Actions</th>
@@ -51,9 +51,9 @@ export default async function OwnerDashboardPage() {
                   <tr key={post.id} className="border-b border-[#858b78]/35 align-top">
                     <th scope="row" className="py-6 pr-4 font-normal sm:pr-6">
                       <Link href={`/posts/${post.slug}`} className="rounded-sm text-xl font-semibold tracking-[-0.02em] outline-none hover:text-[#82472f] focus-visible:ring-2 focus-visible:ring-[#8b4e32]">{post.title}</Link>
-                      {post.excerpt ? <p className="mt-2 max-w-xl text-sm leading-6 text-[#686e62]">{post.excerpt}</p> : null}
+                      {post.excerpt ? <p className="mt-2 max-w-xl text-sm leading-6 text-[#62685c]">{post.excerpt}</p> : null}
                     </th>
-                    <td className="hidden py-6 pr-6 font-sans text-xs text-[#697064] sm:table-cell">{formatPostDate(post.publishedAt)}</td>
+                    <td className="hidden py-6 pr-6 font-sans text-xs text-[#596052] sm:table-cell">{formatPostDate(post.publishedAt)}</td>
                     <td className="py-6">
                       <div className="flex flex-col items-end justify-end gap-3 sm:flex-row sm:gap-5">
                         <Link href={`/owner/posts/${post.id}`} className="rounded-sm font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#586150] underline decoration-[#969c85] underline-offset-4 outline-none hover:text-[#30382e] focus-visible:ring-2 focus-visible:ring-[#8b4e32]">Edit</Link>

@@ -25,7 +25,7 @@ export default async function HomePage() {
 
         <div className="my-12 flex items-center gap-4 sm:my-16" aria-hidden="true">
           <span className="h-px flex-1 rotate-[0.2deg] bg-[#858b78]/55" />
-          <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#7b806f]">Latest entries</span>
+          <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#5f6659]">Latest entries</span>
         </div>
 
         {posts.length === 0 ? (
@@ -41,11 +41,11 @@ export default async function HomePage() {
             {posts.map((post, index) => (
               <li key={post.id} className="group relative border-b border-[#858b78]/40 py-8 first:pt-0 sm:py-10">
                 <article className="grid gap-3 sm:grid-cols-[5rem_1fr] sm:gap-7">
-                  <span className="pt-1 font-sans text-[11px] font-semibold tabular-nums tracking-[0.12em] text-[#7b806f]">
+                  <span className="pt-1 font-sans text-[11px] font-semibold tabular-nums tracking-[0.12em] text-[#5f6659]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <time dateTime={post.publishedAt.toISOString()} className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#69705f]">
+                    <time dateTime={post.publishedAt.toISOString()} className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#596052]">
                       {formatPostDate(post.publishedAt)}
                     </time>
                     <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.025em] text-[#292d29] sm:text-3xl">

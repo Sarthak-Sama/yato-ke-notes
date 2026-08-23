@@ -39,7 +39,7 @@ export default async function PostPage({ params }: PostPageProps) {
       <main className="mx-auto w-full max-w-3xl px-5 pt-10 sm:px-8 sm:pt-16">
         <Link
           href="/"
-          className="inline-flex rounded-sm font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#68705e] outline-none hover:text-[#82472f] focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf]"
+          className="inline-flex rounded-sm font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#596052] outline-none hover:text-[#82472f] focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf]"
         >
           ← All notes
         </Link>

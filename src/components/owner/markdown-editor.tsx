@@ -1,10 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createPost, updatePost } from "@/app/actions/posts";
 import { SafeMarkdown } from "@/components/safe-markdown";
-import { isDraftNewer, readEditorDraft, type EditorDraft } from "@/lib/editor-draft";
+import {
+  createDraftAutosaveController,
+  isDraftNewer,
+  loadStoredEditorDraft,
+  removeStoredEditorDraft,
+  writeStoredEditorDraft,
+  type EditorDraft,
+} from "@/lib/editor-draft";
+import { editorTabForKey, type EditorTab } from "@/lib/keyboard-navigation";
 
 type MarkdownEditorProps = {
   mode: "create" | "edit";
@@ -25,10 +33,12 @@ export function MarkdownEditor({
 }: MarkdownEditorProps) {
   const router = useRouter();
   const storageKey = mode === "create" ? "yato-notes:draft:new" : `yato-notes:draft:edit:${postId}`;
+  const tabRefs = useRef<Record<EditorTab, HTMLButtonElement | null>>({ write: null, preview: null });
+  const [autosaveController] = useState(() => createDraftAutosaveController());
   const [title, setTitle] = useState(initialTitle);
   const [excerpt, setExcerpt] = useState(initialExcerpt);
   const [markdown, setMarkdown] = useState(initialMarkdown);
-  const [tab, setTab] = useState<"write" | "preview">("write");
+  const [tab, setTab] = useState<EditorTab>("write");
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [pendingDraft, setPendingDraft] = useState<EditorDraft | null>(null);
   const [draftReady, setDraftReady] = useState(false);
@@ -38,11 +48,11 @@ export function MarkdownEditor({
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
-      const draft = readEditorDraft(window.localStorage.getItem(storageKey));
+      const draft = loadStoredEditorDraft(storageKey, () => window.localStorage);
       if (draft && isDraftNewer(draft, serverUpdatedAt)) {
         setPendingDraft(draft);
       } else if (draft) {
-        window.localStorage.removeItem(storageKey);
+        removeStoredEditorDraft(storageKey, () => window.localStorage);
       }
       setDraftReady(true);
     }, 0);
@@ -51,16 +61,20 @@ export function MarkdownEditor({
   }, [serverUpdatedAt, storageKey]);
 
   useEffect(() => {
-    if (!draftReady || pendingDraft || !dirty) return;
+    if (!draftReady || pendingDraft || !dirty || submitting) {
+      autosaveController.cancel();
+      return;
+    }
 
-    const timeout = window.setTimeout(() => {
+    autosaveController.schedule(() => {
       const draft: EditorDraft = { title, excerpt, markdown, savedAt: Date.now() };
-      window.localStorage.setItem(storageKey, JSON.stringify(draft));
-      setSavedAt(draft.savedAt);
+      if (writeStoredEditorDraft(storageKey, draft, () => window.localStorage)) {
+        setSavedAt(draft.savedAt);
+      }
     }, 650);
 
-    return () => window.clearTimeout(timeout);
-  }, [dirty, draftReady, excerpt, markdown, pendingDraft, storageKey, title]);
+    return () => autosaveController.cancel();
+  }, [autosaveController, dirty, draftReady, excerpt, markdown, pendingDraft, storageKey, submitting, title]);
 
   function restoreDraft() {
     if (!pendingDraft) return;
@@ -73,13 +87,14 @@ export function MarkdownEditor({
   }
 
   function discardDraft() {
-    window.localStorage.removeItem(storageKey);
+    removeStoredEditorDraft(storageKey, () => window.localStorage);
     setPendingDraft(null);
     setSavedAt(null);
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    autosaveController.cancel();
     setError("");
     setSubmitting(true);
 
@@ -92,18 +107,23 @@ export function MarkdownEditor({
         await createPost(formData);
       } else if (postId) {
         await updatePost(postId, formData);
+      } else {
+        throw new Error("A post ID is required to update a note.");
       }
-      window.localStorage.removeItem(storageKey);
-      router.push("/owner");
-      router.refresh();
     } catch {
       setError("The note could not be saved. Check each field and try again.");
-    } finally {
       setSubmitting(false);
+      return;
     }
+
+    autosaveController.complete();
+    setDirty(false);
+    removeStoredEditorDraft(storageKey, () => window.localStorage);
+    router.push("/owner");
+    router.refresh();
   }
 
-  const fieldClass = "mt-2 w-full rounded-sm border border-[#747b68]/55 bg-[#faf6ec]/75 px-4 py-3 font-sans text-base text-[#292d29] outline-none placeholder:text-[#8b8d81] focus:border-[#66705b] focus:ring-2 focus:ring-[#8b4e32]/40";
+  const fieldClass = "mt-2 w-full rounded-sm border border-[#747b68]/55 bg-[#faf6ec]/75 px-4 py-3 font-sans text-base text-[#292d29] outline-none placeholder:text-[#686d62] focus:border-[#66705b] focus:ring-2 focus:ring-[#8b4e32]/40";
 
   return (
     <form onSubmit={handleSubmit} className="mt-8">
@@ -127,8 +147,8 @@ export function MarkdownEditor({
         </div>
         <div>
           <div className="flex items-baseline justify-between">
-            <label htmlFor="excerpt" className="font-sans text-xs font-bold uppercase tracking-[0.15em] text-[#51594c]">Excerpt <span className="font-normal normal-case tracking-normal text-[#7c8174]">(optional)</span></label>
-            <span className="font-sans text-[10px] tabular-nums text-[#7c8174]">{excerpt.length}/280</span>
+            <label htmlFor="excerpt" className="font-sans text-xs font-bold uppercase tracking-[0.15em] text-[#51594c]">Excerpt <span className="font-normal normal-case tracking-normal text-[#62685c]">(optional)</span></label>
+            <span className="font-sans text-[10px] tabular-nums text-[#62685c]">{excerpt.length}/280</span>
           </div>
           <input id="excerpt" name="excerpt" value={excerpt} onChange={(event) => { setExcerpt(event.target.value); setDirty(true); }} maxLength={280} className={fieldClass} placeholder="A short note for the index" />
         </div>
@@ -138,13 +158,22 @@ export function MarkdownEditor({
         {(["write", "preview"] as const).map((value) => (
           <button
             key={value}
+            ref={(element) => { tabRefs.current[value] = element; }}
             type="button"
             role="tab"
             id={`${value}-tab`}
             aria-selected={tab === value}
             aria-controls={`${value}-panel`}
+            tabIndex={tab === value ? 0 : -1}
             onClick={() => setTab(value)}
-            className={`flex-1 rounded-t-sm px-4 py-3 font-sans text-xs font-bold uppercase tracking-[0.14em] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8b4e32] ${tab === value ? "bg-[#4f584b] text-white" : "text-[#67705f] hover:bg-[#e5decf]"}`}
+            onKeyDown={(event) => {
+              const nextTab = editorTabForKey(value, event.key);
+              if (!nextTab) return;
+              event.preventDefault();
+              setTab(nextTab);
+              tabRefs.current[nextTab]?.focus();
+            }}
+            className={`flex-1 rounded-t-sm px-4 py-3 font-sans text-xs font-bold uppercase tracking-[0.14em] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8b4e32] ${tab === value ? "bg-[#4f584b] text-white" : "text-[#596052] hover:bg-[#e5decf]"}`}
           >
             {value}
           </button>
@@ -153,7 +182,7 @@ export function MarkdownEditor({
 
       <div className="mt-0 grid min-h-[34rem] border border-[#747b68]/45 bg-[#f8f3e7]/60 shadow-[4px_5px_0_rgba(106,107,91,0.12)] md:mt-7 md:grid-cols-2">
         <section id="write-panel" role="tabpanel" aria-labelledby="write-tab" aria-label="Write Markdown" className={`${tab === "write" ? "block" : "hidden"} md:block md:border-r md:border-[#747b68]/45`}>
-          <div className="hidden h-11 items-center border-b border-[#747b68]/35 px-4 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#6f7568] md:flex">Markdown</div>
+          <div className="hidden h-11 items-center border-b border-[#747b68]/35 px-4 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#5f6659] md:flex">Markdown</div>
           <label htmlFor="markdown" className="sr-only">Markdown body</label>
           <textarea
             id="markdown"
@@ -163,19 +192,19 @@ export function MarkdownEditor({
             required
             spellCheck
             placeholder="Begin with what you noticed…"
-            className="min-h-[34rem] w-full resize-y bg-transparent p-5 font-mono text-[0.94rem] leading-7 text-[#30352f] outline-none placeholder:font-serif placeholder:italic placeholder:text-[#929487] focus:ring-2 focus:ring-inset focus:ring-[#8b4e32]/45 md:min-h-[calc(34rem-2.75rem)]"
+            className="min-h-[34rem] w-full resize-y bg-transparent p-5 font-mono text-[0.94rem] leading-7 text-[#30352f] outline-none placeholder:font-serif placeholder:italic placeholder:text-[#686d62] focus:ring-2 focus:ring-inset focus:ring-[#8b4e32]/45 md:min-h-[calc(34rem-2.75rem)]"
           />
         </section>
         <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" aria-label="Markdown preview" className={`${tab === "preview" ? "block" : "hidden"} md:block`}>
-          <div className="hidden h-11 items-center border-b border-[#747b68]/35 px-4 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#6f7568] md:flex">Preview</div>
+          <div className="hidden h-11 items-center border-b border-[#747b68]/35 px-4 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#5f6659] md:flex">Preview</div>
           <div className="min-h-[34rem] overflow-auto p-5 md:max-h-[48rem] md:min-h-[calc(34rem-2.75rem)]">
-            {markdown.trim() ? <SafeMarkdown markdown={markdown} /> : <p className="mt-0 italic leading-7 text-[#8b8d81]">Your rendered note will appear here.</p>}
+            {markdown.trim() ? <SafeMarkdown markdown={markdown} /> : <p className="mt-0 italic leading-7 text-[#686d62]">Your rendered note will appear here.</p>}
           </div>
         </section>
       </div>
 
       <div className="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-sans text-xs text-[#757b6e]" aria-live="polite">
+        <p className="font-sans text-xs text-[#5f6659]" aria-live="polite">
           {savedAt ? `Draft saved locally at ${new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Drafts save automatically on this device."}
         </p>
         <div className="flex items-center justify-end gap-4">

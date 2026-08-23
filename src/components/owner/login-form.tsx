@@ -41,7 +41,7 @@ export function LoginForm() {
         autoComplete="email"
         required
         placeholder="you@example.com"
-        className="mt-3 w-full rounded-sm border border-[#747b68]/55 bg-[#f8f3e7]/70 px-4 py-3.5 font-sans text-base text-[#282d28] shadow-[inset_0_-1px_0_rgba(94,100,84,0.13)] outline-none placeholder:text-[#8b8d81] focus:border-[#6b735e] focus:ring-2 focus:ring-[#8b4e32]/45"
+        className="mt-3 w-full rounded-sm border border-[#747b68]/55 bg-[#f8f3e7]/70 px-4 py-3.5 font-sans text-base text-[#282d28] shadow-[inset_0_-1px_0_rgba(94,100,84,0.13)] outline-none placeholder:text-[#686d62] focus:border-[#6b735e] focus:ring-2 focus:ring-[#8b4e32]/45"
       />
       <div aria-live="polite" className="mt-3 min-h-6 font-sans text-sm text-[#913f2c]">
         {error}
