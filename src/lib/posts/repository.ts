@@ -3,6 +3,12 @@ import { getDatabase } from "@/db/client";
 import { posts } from "@/db/schema";
 import type { CreatePostData, PostRecord, PostRepository, UpdatePostData } from "@/lib/posts/types";
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isPostId(id: string): boolean {
+  return UUID_PATTERN.test(id);
+}
+
 export class DrizzlePostRepository implements PostRepository {
   constructor(private readonly database = getDatabase()) {}
 
@@ -11,6 +17,10 @@ export class DrizzlePostRepository implements PostRepository {
   }
 
   async findById(id: string): Promise<PostRecord | null> {
+    if (!isPostId(id)) {
+      return null;
+    }
+
     const [post] = await this.database.select().from(posts).where(eq(posts.id, id)).limit(1);
     return post ?? null;
   }
@@ -34,6 +44,10 @@ export class DrizzlePostRepository implements PostRepository {
   }
 
   async update(id: string, data: UpdatePostData): Promise<PostRecord | null> {
+    if (!isPostId(id)) {
+      return null;
+    }
+
     const [post] = await this.database
       .update(posts)
       .set({ ...data, updatedAt: new Date() })
@@ -43,6 +57,10 @@ export class DrizzlePostRepository implements PostRepository {
   }
 
   async delete(id: string): Promise<boolean> {
+    if (!isPostId(id)) {
+      return false;
+    }
+
     const deleted = await this.database.delete(posts).where(eq(posts.id, id)).returning({ id: posts.id });
     return deleted.length === 1;
   }
