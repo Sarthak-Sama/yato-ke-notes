@@ -4,6 +4,35 @@
   color-scheme: light;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #f2eddf;
+}
+
 body {
   margin: 0;
+  background-image:
+    linear-gradient(rgba(66, 72, 60, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(66, 72, 60, 0.018) 1px, transparent 1px);
+  background-size: 100% 28px, 28px 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
