@@ -12,6 +12,11 @@ async function login(page: Page) {
 test.describe("Yato's Notes browser workflows", () => {
   test.describe.configure({ mode: "serial" });
 
+  test.beforeEach(async ({ request }) => {
+    const response = await request.post("/api/e2e/reset");
+    expect(response.ok()).toBe(true);
+  });
+
   test("redirects denied owner routes and announces failed login errors", async ({ page }) => {
     await page.goto("/owner");
     await expect(page).toHaveURL(/\/owner\/login$/);
@@ -55,6 +60,12 @@ test.describe("Yato's Notes browser workflows", () => {
     await expect(page.getByText("A browser-created note")).toBeVisible();
   });
 
+  test("starts each workflow with a reset fixture", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "A browser-created note" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "The earlier note" })).toBeVisible();
+  });
+
   test("restores a newer local draft", async ({ page }) => {
     await login(page);
     await page.goto("/owner/new");
@@ -87,14 +98,14 @@ test.describe("Yato's Notes browser workflows", () => {
 
   test("requires confirmation before deleting a post", async ({ page }) => {
     await login(page);
-    const noteRow = page.locator("tr", { has: page.getByRole("link", { name: "The revised earlier note" }) });
+    const noteRow = page.locator("tr", { has: page.getByRole("link", { name: "The earlier note" }) });
     await noteRow.getByRole("button", { name: "Delete" }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await expect(page.getByRole("button", { name: "Delete note" })).toBeDisabled();
     await page.getByLabel("Type DELETE to confirm").fill("DELETE");
     await page.getByRole("button", { name: "Delete note" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page.getByText("The revised earlier note")).toHaveCount(0);
+    await expect(page.getByText("The earlier note")).toHaveCount(0);
   });
 
   test("shows the not-found page with site metadata", async ({ page }) => {
