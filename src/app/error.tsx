@@ -6,16 +6,12 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
   return (
     <SiteShell>
       <main className="mx-auto w-full max-w-2xl px-5 pt-20 text-center sm:px-8">
-        <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#8b4e32]">A smudge on the page</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em]">The notebook would not open.</h1>
-        <p className="mx-auto mt-5 max-w-lg leading-7 text-[#5e6459]">Something interrupted this page. Try opening it again in a moment.</p>
-        <button
-          type="button"
-          onClick={reset}
-          className="mt-8 rounded-sm border border-[#58604f] bg-[#4d5548] px-5 py-3 font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#f7f2e7] shadow-[3px_3px_0_#bdaf95] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf] active:translate-y-0"
-        >
-          Try again
-        </button>
+        <section className="rotate-[-0.25deg] border-2 border-[var(--line)] bg-[var(--sheet)] p-7 shadow-[8px_8px_0_var(--shadow)] sm:p-10">
+          <p className="font-mono text-[10px] font-black uppercase tracking-[0.22em] text-[var(--accent-deep)]">Print failure / Page jammed</p>
+          <h1 className="mt-4 font-sans text-5xl font-black uppercase leading-[0.88] tracking-[-0.06em]">The notebook would not open.</h1>
+          <p className="mx-auto mt-5 max-w-lg font-mono text-xs leading-5 text-[var(--muted)]">Something interrupted this page. Try opening it again in a moment.</p>
+          <button type="button" onClick={reset} className="mt-8 border-2 border-[var(--line)] bg-[var(--ink)] px-5 py-3 font-mono text-xs font-black uppercase tracking-[0.14em] text-[var(--inverse)] shadow-[4px_4px_0_var(--accent)] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)] active:translate-y-0">Try again</button>
+        </section>
       </main>
     </SiteShell>
   );

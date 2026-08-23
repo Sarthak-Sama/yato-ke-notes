@@ -12,10 +12,10 @@ export default async function NewPostPage() {
   return (
     <SiteShell owner>
       <main className="mx-auto w-full max-w-6xl px-5 pt-8 sm:px-8 sm:pt-12">
-        <Link href="/owner" className="rounded-sm font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#596052] outline-none hover:text-[#82472f] focus-visible:ring-2 focus-visible:ring-[#8b4e32]">← Writing desk</Link>
-        <header className="mt-8">
-          <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#8b4e32]">Fresh page</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Write a new note</h1>
+        <Link href="/owner" className="font-mono text-[10px] font-black uppercase tracking-[0.18em] underline decoration-2 underline-offset-4 outline-none hover:text-[var(--accent-deep)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]">← Writing desk</Link>
+        <header className="mt-8 border-b-4 border-[var(--line)] pb-7">
+          <p className="font-mono text-[10px] font-black uppercase tracking-[0.25em] text-[var(--accent-deep)]">Fresh copy / Blank plate</p>
+          <h1 className="mt-3 font-sans text-5xl font-black uppercase leading-[0.88] tracking-[-0.065em] sm:text-7xl">Write a new note</h1>
         </header>
         <MarkdownEditor mode="create" />
       </main>

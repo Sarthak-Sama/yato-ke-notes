@@ -8,33 +8,36 @@ type SiteShellProps = {
 export function SiteShell({ children, owner = false }: SiteShellProps) {
   return (
     <div className="min-h-screen">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-6 sm:px-8 sm:py-8">
-        <Link
-          href={owner ? "/owner" : "/"}
-          className="group inline-flex items-baseline gap-2 rounded-sm text-[#252924] outline-none focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf]"
-        >
-          <span className="text-xl font-semibold tracking-[-0.025em] sm:text-2xl">Yato&apos;s Notes</span>
-          <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#596052]">
-            {owner ? "desk" : "field log"}
-          </span>
-        </Link>
-        {owner ? (
+      <header className="border-b-4 border-[var(--line)] bg-[var(--sheet)]">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-5 sm:px-8 sm:py-7">
           <Link
-            href="/"
-            className="rounded-sm font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#59614e] underline decoration-[#9aa084] decoration-1 underline-offset-4 outline-none hover:text-[#30382e] focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf]"
+            href={owner ? "/owner" : "/"}
+            className="group inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[var(--ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]"
           >
-            View notebook
+            <span className="font-sans text-2xl font-black uppercase leading-none tracking-[-0.06em] sm:text-4xl">Yato&apos;s Notes</span>
+            <span className="font-mono text-[9px] font-black uppercase tracking-[0.24em] text-[var(--muted)]">
+              {owner ? "private desk" : "poorly supervised archive"}
+            </span>
           </Link>
-        ) : (
-          <span aria-hidden="true" className="h-px w-10 rotate-[-2deg] bg-[#9b6046] sm:w-16" />
-        )}
+          {owner ? (
+            <Link
+              href="/"
+              className="shrink-0 rotate-1 border-2 border-[var(--line)] px-3 py-2 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-[var(--ink)] shadow-[3px_3px_0_var(--shadow)] outline-none hover:bg-[var(--ink)] hover:text-[var(--inverse)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
+            >
+              View issue ↗
+            </Link>
+          ) : (
+            <span aria-hidden="true" className="rotate-2 border-2 border-[var(--line)] bg-[var(--accent)] px-3 py-2 font-mono text-[9px] font-black uppercase tracking-[0.16em] text-[#111] shadow-[3px_3px_0_var(--shadow)]">No adult present</span>
+          )}
+        </div>
       </header>
       {children}
-      <footer className="mx-auto mt-20 w-full max-w-5xl px-5 pb-10 sm:px-8">
-        <div className="h-px w-full rotate-[0.15deg] bg-[#8b8d7a]/45" />
-        <p className="pt-5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5f6659]">
-          Notes kept with care
-        </p>
+      <footer className="mx-auto mt-20 w-full max-w-5xl px-5 pb-24 sm:px-8">
+        <div className="border-t-4 border-[var(--line)] pt-5" />
+        <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[9px] font-black uppercase tracking-[0.2em] text-[var(--muted)]">
+          <p>{owner ? "Copied before becoming respectable" : "Filed under: seemed important at the time"}</p>
+          <p>{owner ? "© Yato · Keep the rough edges" : "© Yato · Conclusions unavailable"}</p>
+        </div>
       </footer>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,8 +12,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-[#f2eddf] font-serif text-[#292d29] antialiased selection:bg-[#a5ad8b]/40">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var saved=localStorage.getItem('yato-notes-theme');var theme=(saved==='light'||saved==='dark')?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;}catch(_){document.documentElement.dataset.theme='light';}})();`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-[var(--paper)] font-serif text-[var(--ink)] antialiased">
+        <ThemeToggle />
         {children}
       </body>
     </html>

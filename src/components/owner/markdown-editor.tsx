@@ -123,38 +123,38 @@ export function MarkdownEditor({
     router.refresh();
   }
 
-  const fieldClass = "mt-2 w-full rounded-sm border border-[#747b68]/55 bg-[#faf6ec]/75 px-4 py-3 font-sans text-base text-[#292d29] outline-none placeholder:text-[#686d62] focus:border-[#66705b] focus:ring-2 focus:ring-[#8b4e32]/40";
+  const fieldClass = "mt-2 w-full border-2 border-[var(--line)] bg-[var(--card)] px-4 py-3 font-mono text-sm text-[var(--ink)] outline-none placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 focus:ring-offset-[var(--paper)]";
 
   return (
     <form onSubmit={handleSubmit} className="mt-8">
       {pendingDraft ? (
-        <aside className="mb-7 flex flex-col gap-4 border-l-2 border-[#9a654b] bg-[#e8dfcd]/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" aria-live="polite">
+        <aside className="mb-7 flex rotate-[-0.2deg] flex-col gap-4 border-2 border-[var(--line)] bg-[var(--card)] px-5 py-4 shadow-[4px_4px_0_var(--accent)] sm:flex-row sm:items-center sm:justify-between" aria-live="polite">
           <div>
-            <p className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#75412c]">Newer browser draft found</p>
-            <p className="mt-1 text-sm leading-6 text-[#5c6258]">Restore the copy saved on this device, or discard it and keep this version.</p>
+            <p className="font-mono text-xs font-black uppercase tracking-[0.14em] text-[var(--accent-deep)]">Newer browser draft found</p>
+            <p className="mt-1 font-mono text-xs leading-5 text-[var(--muted)]">Restore the copy saved on this device, or discard it and keep this version.</p>
           </div>
           <div className="flex shrink-0 gap-3">
-            <button type="button" onClick={discardDraft} className="rounded-sm px-2 py-2 font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#62685b] outline-none hover:text-[#343a32] focus-visible:ring-2 focus-visible:ring-[#8b4e32]">Discard</button>
-            <button type="button" onClick={restoreDraft} className="rounded-sm border border-[#65705b] bg-[#5a6354] px-4 py-2 font-sans text-xs font-bold uppercase tracking-[0.12em] text-white outline-none hover:bg-[#485143] focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-2">Restore draft</button>
+            <button type="button" onClick={discardDraft} className="px-2 py-2 font-mono text-xs font-black uppercase tracking-[0.12em] text-[var(--ink)] underline decoration-2 outline-none hover:text-[var(--accent-deep)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]">Discard</button>
+            <button type="button" onClick={restoreDraft} className="border-2 border-[var(--line)] bg-[var(--ink)] px-4 py-2 font-mono text-xs font-black uppercase tracking-[0.12em] text-[var(--inverse)] shadow-[3px_3px_0_var(--accent)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2">Restore draft</button>
           </div>
         </aside>
       ) : null}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="title" className="font-sans text-xs font-bold uppercase tracking-[0.15em] text-[#51594c]">Title</label>
+          <label htmlFor="title" className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-[var(--ink)]">Title</label>
           <input id="title" name="title" value={title} onChange={(event) => { setTitle(event.target.value); setDirty(true); }} required maxLength={120} className={fieldClass} placeholder="A useful name for this note" />
         </div>
         <div>
           <div className="flex items-baseline justify-between">
-            <label htmlFor="excerpt" className="font-sans text-xs font-bold uppercase tracking-[0.15em] text-[#51594c]">Excerpt <span className="font-normal normal-case tracking-normal text-[#62685c]">(optional)</span></label>
-            <span className="font-sans text-[10px] tabular-nums text-[#62685c]">{excerpt.length}/280</span>
+            <label htmlFor="excerpt" className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-[var(--ink)]">Excerpt <span className="font-normal normal-case tracking-normal text-[var(--muted)]">(optional)</span></label>
+            <span className="font-mono text-[10px] tabular-nums text-[var(--muted)]">{excerpt.length}/280</span>
           </div>
           <input id="excerpt" name="excerpt" value={excerpt} onChange={(event) => { setExcerpt(event.target.value); setDirty(true); }} maxLength={280} className={fieldClass} placeholder="A short note for the index" />
         </div>
       </div>
 
-      <div className="mt-7 flex border-b border-[#747b68]/45 md:hidden" role="tablist" aria-label="Editor view">
+      <div className="mt-7 flex border-b-2 border-[var(--line)] md:hidden" role="tablist" aria-label="Editor view">
         {(["write", "preview"] as const).map((value) => (
           <button
             key={value}
@@ -173,16 +173,16 @@ export function MarkdownEditor({
               setTab(nextTab);
               tabRefs.current[nextTab]?.focus();
             }}
-            className={`flex-1 rounded-t-sm px-4 py-3 font-sans text-xs font-bold uppercase tracking-[0.14em] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8b4e32] ${tab === value ? "bg-[#4f584b] text-white" : "text-[#596052] hover:bg-[#e5decf]"}`}
+            className={`flex-1 border-x-2 border-t-2 border-[var(--line)] px-4 py-3 font-mono text-xs font-black uppercase tracking-[0.14em] outline-none first:border-r-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] ${tab === value ? "bg-[var(--ink)] text-[var(--inverse)]" : "bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[#111]"}`}
           >
             {value}
           </button>
         ))}
       </div>
 
-      <div className="mt-0 grid min-h-[34rem] border border-[#747b68]/45 bg-[#f8f3e7]/60 shadow-[4px_5px_0_rgba(106,107,91,0.12)] md:mt-7 md:grid-cols-2">
-        <section id="write-panel" role="tabpanel" aria-labelledby="write-tab" aria-label="Write Markdown" className={`${tab === "write" ? "block" : "hidden"} md:block md:border-r md:border-[#747b68]/45`}>
-          <div className="hidden h-11 items-center border-b border-[#747b68]/35 px-4 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#5f6659] md:flex">Markdown</div>
+      <div className="mt-0 grid min-h-[34rem] border-2 border-[var(--line)] bg-[var(--sheet)] shadow-[7px_7px_0_var(--shadow)] md:mt-7 md:grid-cols-2">
+        <section id="write-panel" role="tabpanel" aria-labelledby="write-tab" aria-label="Write Markdown" className={`${tab === "write" ? "block" : "hidden"} md:block md:border-r-2 md:border-[var(--line)]`}>
+          <div className="hidden h-11 items-center border-b-2 border-[var(--line)] bg-[var(--ink)] px-4 font-mono text-[10px] font-black uppercase tracking-[0.18em] text-[var(--inverse)] md:flex">Markdown / Raw plate</div>
           <label htmlFor="markdown" className="sr-only">Markdown body</label>
           <textarea
             id="markdown"
@@ -192,27 +192,27 @@ export function MarkdownEditor({
             required
             spellCheck
             placeholder="Begin with what you noticed…"
-            className="min-h-[34rem] w-full resize-y bg-transparent p-5 font-mono text-[0.94rem] leading-7 text-[#30352f] outline-none placeholder:font-serif placeholder:italic placeholder:text-[#686d62] focus:ring-2 focus:ring-inset focus:ring-[#8b4e32]/45 md:min-h-[calc(34rem-2.75rem)]"
+            className="min-h-[34rem] w-full resize-y bg-transparent p-5 font-mono text-[0.94rem] leading-7 text-[var(--ink)] outline-none placeholder:italic placeholder:text-[var(--muted)] focus:ring-2 focus:ring-inset focus:ring-[var(--accent)] md:min-h-[calc(34rem-2.75rem)]"
           />
         </section>
         <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" aria-label="Markdown preview" className={`${tab === "preview" ? "block" : "hidden"} md:block`}>
-          <div className="hidden h-11 items-center border-b border-[#747b68]/35 px-4 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#5f6659] md:flex">Preview</div>
+          <div className="hidden h-11 items-center border-b-2 border-[var(--line)] bg-[var(--ink)] px-4 font-mono text-[10px] font-black uppercase tracking-[0.18em] text-[var(--inverse)] md:flex">Preview / Test print</div>
           <div className="min-h-[34rem] overflow-auto p-5 md:max-h-[48rem] md:min-h-[calc(34rem-2.75rem)]">
-            {markdown.trim() ? <SafeMarkdown markdown={markdown} /> : <p className="mt-0 italic leading-7 text-[#686d62]">Your rendered note will appear here.</p>}
+            {markdown.trim() ? <SafeMarkdown markdown={markdown} /> : <p className="mt-0 font-mono text-sm italic leading-7 text-[var(--muted)]">Your rendered note will appear here.</p>}
           </div>
         </section>
       </div>
 
       <div className="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-sans text-xs text-[#5f6659]" aria-live="polite">
+        <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted)]" aria-live="polite">
           {savedAt ? `Draft saved locally at ${new Date(savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Drafts save automatically on this device."}
         </p>
         <div className="flex items-center justify-end gap-4">
-          <span aria-live="polite" className="font-sans text-sm text-[#913f2c]">{error}</span>
+          <span aria-live="polite" className="font-mono text-xs font-bold text-[var(--accent-deep)]">{error}</span>
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-sm border border-[#58604f] bg-[#4d5548] px-5 py-3 font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#f7f2e7] shadow-[3px_3px_0_#bdaf95] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf] active:translate-y-0 disabled:cursor-wait disabled:opacity-60"
+            className="border-2 border-[var(--line)] bg-[var(--ink)] px-5 py-3 font-mono text-xs font-black uppercase tracking-[0.14em] text-[var(--inverse)] shadow-[4px_4px_0_var(--accent)] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)] active:translate-y-0 disabled:cursor-wait disabled:opacity-60"
           >
             {submitting ? "Saving…" : mode === "create" ? "Publish note" : "Save changes"}
           </button>

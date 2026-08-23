@@ -2,6 +2,38 @@
 
 :root {
   color-scheme: light;
+  --paper: #e7e1d3;
+  --sheet: #f4f0e7;
+  --card: #f9f6ee;
+  --ink: #111111;
+  --muted: #565047;
+  --line: #111111;
+  --accent: #d65536;
+  --accent-deep: #8c301d;
+  --shadow: #111111;
+  --inverse: #ffffff;
+  --code: #0b0c0a;
+  --code-ink: #f2eee3;
+  --overlay: rgba(8, 8, 7, 0.68);
+  --grid: rgba(17, 17, 17, 0.035);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10110e;
+  --sheet: #181914;
+  --card: #20211b;
+  --ink: #f2eee3;
+  --muted: #bbb4a5;
+  --line: #f2eee3;
+  --accent: #ff6745;
+  --accent-deep: #ff8d72;
+  --shadow: #000000;
+  --inverse: #10110e;
+  --code: #050604;
+  --code-ink: #f2eee3;
+  --overlay: rgba(0, 0, 0, 0.8);
+  --grid: rgba(242, 238, 227, 0.045);
 }
 
 * {
@@ -9,21 +41,28 @@
 }
 
 html {
-  background: #f2eddf;
+  background: var(--paper);
 }
 
 body {
   margin: 0;
+  background-color: var(--paper);
   background-image:
-    linear-gradient(rgba(66, 72, 60, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(66, 72, 60, 0.018) 1px, transparent 1px);
-  background-size: 100% 28px, 28px 100%;
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 24px, 24px 100%;
+  color: var(--ink);
 }
 
 button,
 input,
 textarea {
   font: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--inverse);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -31,7 +31,7 @@ export function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="mt-9" noValidate>
-      <label htmlFor="email" className="block font-sans text-xs font-bold uppercase tracking-[0.16em] text-[#51594c]">
+      <label htmlFor="email" className="block font-mono text-[10px] font-black uppercase tracking-[0.18em] text-[var(--ink)]">
         Owner email
       </label>
       <input
@@ -41,15 +41,15 @@ export function LoginForm() {
         autoComplete="email"
         required
         placeholder="you@example.com"
-        className="mt-3 w-full rounded-sm border border-[#747b68]/55 bg-[#f8f3e7]/70 px-4 py-3.5 font-sans text-base text-[#282d28] shadow-[inset_0_-1px_0_rgba(94,100,84,0.13)] outline-none placeholder:text-[#686d62] focus:border-[#6b735e] focus:ring-2 focus:ring-[#8b4e32]/45"
+        className="mt-3 w-full border-2 border-[var(--line)] bg-[var(--card)] px-4 py-3.5 font-mono text-sm text-[var(--ink)] outline-none placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 focus:ring-offset-[var(--sheet)]"
       />
-      <div aria-live="polite" className="mt-3 min-h-6 font-sans text-sm text-[#913f2c]">
+      <div aria-live="polite" className="mt-3 min-h-6 font-mono text-xs font-bold text-[var(--accent-deep)]">
         {error}
       </div>
       <button
         type="submit"
         disabled={pending}
-        className="mt-3 w-full rounded-sm border border-[#58604f] bg-[#4d5548] px-5 py-3.5 font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#f7f2e7] shadow-[3px_3px_0_#bdaf95] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf] active:translate-y-0 disabled:cursor-wait disabled:opacity-60"
+        className="mt-3 w-full border-2 border-[var(--line)] bg-[var(--ink)] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.14em] text-[var(--inverse)] shadow-[4px_4px_0_var(--accent)] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--sheet)] active:translate-y-0 disabled:cursor-wait disabled:opacity-60"
       >
         {pending ? "Opening…" : "Open the writing desk"}
       </button>

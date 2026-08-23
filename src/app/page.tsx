@@ -10,55 +10,54 @@ export default async function HomePage() {
 
   return (
     <SiteShell>
-      <main className="mx-auto w-full max-w-3xl px-5 pt-12 sm:px-8 sm:pt-20">
-        <section aria-labelledby="notebook-heading">
-          <p className="mb-4 font-sans text-[11px] font-bold uppercase tracking-[0.24em] text-[#7f4b36]">
-            Observations · experiments · fragments
-          </p>
-          <h1 id="notebook-heading" className="max-w-2xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-[#242824] sm:text-6xl">
-            Notes from the edge of the page.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-[#5a6055]">
-            A small, ongoing record of things learned, made, and noticed along the way.
+      <main className="mx-auto w-full max-w-5xl px-5 pt-10 sm:px-8 sm:pt-14">
+        <section aria-labelledby="notebook-heading" className="rotate-[-0.15deg] border-2 border-[var(--line)] bg-[var(--sheet)] p-5 shadow-[8px_9px_0_var(--shadow)] sm:p-9">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b-4 border-[var(--line)] pb-6">
+            <div>
+              <p className="font-mono text-[10px] font-black uppercase tracking-[0.3em] text-[var(--muted)]">Private thoughts / unfortunately public</p>
+              <h1 id="notebook-heading" className="mt-4 max-w-4xl font-sans text-5xl font-black uppercase leading-[0.84] tracking-[-0.075em] text-[var(--ink)] sm:text-8xl">
+                Things I couldn&apos;t<br />leave alone.
+              </h1>
+            </div>
+            <span className="rotate-3 border-2 border-[var(--line)] bg-[var(--accent)] px-3 py-2 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-[#111] shadow-[3px_3px_0_var(--shadow)]">No final answers</span>
+          </div>
+          <p className="mt-6 max-w-2xl font-mono text-sm leading-6 text-[var(--muted)]">
+            Ideas, questions, and passing obsessions. Written down before I change my mind.
           </p>
         </section>
 
-        <div className="my-12 flex items-center gap-4 sm:my-16" aria-hidden="true">
-          <span className="h-px flex-1 rotate-[0.2deg] bg-[#858b78]/55" />
-          <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#5f6659]">Latest entries</span>
+        <div className="my-10 flex items-center gap-4 font-mono text-[10px] font-black uppercase tracking-[0.2em] sm:my-14" aria-hidden="true">
+          <span className="h-1 flex-1 bg-[var(--line)]" />
+          <span>Recent disturbances / newest first</span>
         </div>
 
         {posts.length === 0 ? (
-          <section className="border-y border-[#858b78]/35 py-14 text-center" aria-labelledby="empty-heading">
-            <p aria-hidden="true" className="mb-4 text-3xl text-[#8b4e32]">✦</p>
-            <h2 id="empty-heading" className="text-2xl font-semibold tracking-[-0.02em]">The first page is still blank.</h2>
-            <p className="mx-auto mt-3 max-w-md leading-7 text-[#62685c]">
-              A note will appear here once it has been written and placed in the field log.
-            </p>
+          <section className="rotate-[0.2deg] border-2 border-[var(--line)] bg-[var(--card)] px-5 py-14 text-center shadow-[6px_6px_0_var(--shadow)]" aria-labelledby="empty-heading">
+            <p aria-hidden="true" className="mb-4 font-mono text-4xl font-black text-[var(--accent)]">[ ??? ]</p>
+            <h2 id="empty-heading" className="font-sans text-3xl font-black uppercase tracking-[-0.04em]">Suspiciously quiet.</h2>
+            <p className="mx-auto mt-3 max-w-md font-mono text-sm leading-6 text-[var(--muted)]">Either nothing happened, or I forgot to write it down. Both are possible.</p>
           </section>
         ) : (
-          <ol className="space-y-0">
+          <ol className="grid gap-5 sm:grid-cols-2">
             {posts.map((post, index) => (
-              <li key={post.id} className="group relative border-b border-[#858b78]/40 py-8 first:pt-0 sm:py-10">
-                <article className="grid gap-3 sm:grid-cols-[5rem_1fr] sm:gap-7">
-                  <span className="pt-1 font-sans text-[11px] font-semibold tabular-nums tracking-[0.12em] text-[#5f6659]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <time dateTime={post.publishedAt.toISOString()} className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#596052]">
-                      {formatPostDate(post.publishedAt)}
-                    </time>
-                    <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.025em] text-[#292d29] sm:text-3xl">
-                      <Link
-                        href={`/posts/${post.slug}`}
-                        className="rounded-sm outline-none transition-colors hover:text-[#82472f] focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf]"
-                      >
-                        {post.title}
-                      </Link>
+              <li key={post.id} className={index % 3 === 1 ? "rotate-[0.45deg]" : index % 3 === 2 ? "rotate-[-0.35deg]" : "rotate-[-0.12deg]"}>
+                <Link
+                  href={`/posts/${post.slug}`}
+                  aria-labelledby={`post-title-${post.id}`}
+                  className="group block h-full cursor-pointer border-2 border-[var(--line)] bg-[var(--card)] p-5 shadow-[6px_6px_0_var(--shadow)] outline-none transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-[9px_9px_0_var(--shadow)] focus-visible:-translate-y-1 focus-visible:ring-4 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]"
+                >
+                  <article className="flex h-full flex-col">
+                    <div className="flex items-center justify-between gap-3 border-b-2 border-[var(--line)] pb-3 font-mono text-[10px] font-black uppercase tracking-[0.12em]">
+                      <span>Incident #{String(index + 1).padStart(2, "0")}</span>
+                      <time dateTime={post.publishedAt.toISOString()}>{formatPostDate(post.publishedAt)}</time>
+                    </div>
+                    <h2 id={`post-title-${post.id}`} className="mt-7 font-sans text-3xl font-black uppercase leading-[0.94] tracking-[-0.05em] transition-colors group-hover:text-[var(--accent-deep)] group-focus-visible:text-[var(--accent-deep)] sm:text-4xl">
+                      {post.title}
                     </h2>
-                    {post.excerpt ? <p className="mt-3 max-w-2xl leading-7 text-[#5c6258]">{post.excerpt}</p> : null}
-                  </div>
-                </article>
+                    {post.excerpt ? <p className="mt-4 font-mono text-xs leading-5 text-[var(--muted)]">{post.excerpt}</p> : null}
+                    <span className="mt-7 inline-block self-start bg-[var(--ink)] px-2 py-1 font-mono text-[10px] font-black uppercase tracking-[0.1em] text-[var(--inverse)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-[#111] group-focus-visible:bg-[var(--accent)] group-focus-visible:text-[#111]">Read it anyway →</span>
+                  </article>
+                </Link>
               </li>
             ))}
           </ol>

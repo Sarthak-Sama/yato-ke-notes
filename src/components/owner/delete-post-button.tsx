@@ -73,12 +73,12 @@ export function DeletePostButton({ id, title }: { id: string; title: string }) {
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-sm font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#934833] underline decoration-[#b1816d] underline-offset-4 outline-none hover:text-[#6f2f20] focus-visible:ring-2 focus-visible:ring-[#8b4e32]"
+        className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-[var(--accent-deep)] underline decoration-2 underline-offset-4 outline-none hover:bg-[var(--accent)] hover:text-[#111] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
       >
         Delete
       </button>
       {open ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-[#272b27]/50 px-5" onMouseDown={(event) => event.target === event.currentTarget && close()}>
+        <div className="fixed inset-0 z-50 grid place-items-center bg-[var(--overlay)] px-5" onMouseDown={(event) => event.target === event.currentTarget && close()}>
           <section
             ref={dialogRef}
             role="dialog"
@@ -86,27 +86,27 @@ export function DeletePostButton({ id, title }: { id: string; title: string }) {
             aria-labelledby={`delete-${id}`}
             aria-describedby={`delete-description-${id}`}
             onKeyDown={containFocus}
-            className="w-full max-w-md rotate-[-0.2deg] border border-[#696f60] bg-[#f4efe2] p-6 shadow-[7px_8px_0_rgba(43,47,42,0.2)] sm:p-8"
+            className="w-full max-w-md rotate-[-0.35deg] border-2 border-[var(--line)] bg-[var(--sheet)] p-6 shadow-[9px_9px_0_var(--shadow)] sm:p-8"
           >
-            <p className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#934833]">Permanent action</p>
-            <h2 id={`delete-${id}`} className="mt-3 text-2xl font-semibold tracking-[-0.025em]">Delete “{title}”?</h2>
-            <p id={`delete-description-${id}`} className="mt-4 leading-7 text-[#5c6258]">This cannot be undone. Type <strong className="font-sans text-sm text-[#3a4038]">DELETE</strong> to confirm.</p>
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-[var(--accent-deep)]">Destroy this copy?</p>
+            <h2 id={`delete-${id}`} className="mt-3 font-sans text-3xl font-black uppercase leading-none tracking-[-0.045em]">Delete “{title}”?</h2>
+            <p id={`delete-description-${id}`} className="mt-5 border-l-4 border-[var(--line)] pl-4 font-mono text-xs leading-5 text-[var(--muted)]">This cannot be undone. Type <strong className="text-[var(--ink)]">DELETE</strong> to confirm.</p>
             <label htmlFor={`confirmation-${id}`} className="sr-only">Type DELETE to confirm</label>
             <input
               id={`confirmation-${id}`}
               value={confirmation}
               onChange={(event) => setConfirmation(event.target.value)}
               autoFocus
-              className="mt-5 w-full rounded-sm border border-[#747b68]/60 bg-[#faf6ec] px-4 py-3 font-sans text-base outline-none focus:border-[#8b4e32] focus:ring-2 focus:ring-[#8b4e32]/40"
+              className="mt-5 w-full border-2 border-[var(--line)] bg-[var(--card)] px-4 py-3 font-mono text-base text-[var(--ink)] outline-none focus:ring-2 focus:ring-[var(--accent)]"
             />
-            <p aria-live="polite" className="mt-2 min-h-5 font-sans text-sm text-[#913f2c]">{error}</p>
+            <p aria-live="polite" className="mt-2 min-h-5 font-mono text-xs font-bold text-[var(--accent-deep)]">{error}</p>
             <div className="mt-5 flex justify-end gap-3">
-              <button type="button" onClick={close} className="rounded-sm border border-[#777d6c]/55 px-4 py-2.5 font-sans text-xs font-bold uppercase tracking-[0.12em] outline-none hover:bg-[#e7e1d3] focus-visible:ring-2 focus-visible:ring-[#8b4e32]">Cancel</button>
+              <button type="button" onClick={close} className="border-2 border-[var(--line)] px-4 py-2.5 font-mono text-xs font-black uppercase tracking-[0.12em] outline-none hover:bg-[var(--ink)] hover:text-[var(--inverse)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]">Cancel</button>
               <button
                 type="button"
                 onClick={remove}
                 disabled={confirmation !== "DELETE" || pending}
-                className="rounded-sm bg-[#843f2d] px-4 py-2.5 font-sans text-xs font-bold uppercase tracking-[0.12em] text-white outline-none hover:bg-[#6f3425] focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45"
+                className="border-2 border-[var(--line)] bg-[var(--accent)] px-4 py-2.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-[#111] shadow-[3px_3px_0_var(--shadow)] outline-none hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {pending ? "Deleting…" : "Delete note"}
               </button>

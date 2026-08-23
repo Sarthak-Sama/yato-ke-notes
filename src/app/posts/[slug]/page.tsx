@@ -36,22 +36,25 @@ export default async function PostPage({ params }: PostPageProps) {
 
   return (
     <SiteShell>
-      <main className="mx-auto w-full max-w-3xl px-5 pt-10 sm:px-8 sm:pt-16">
+      <main className="mx-auto w-full max-w-4xl px-5 pt-10 sm:px-8 sm:pt-14">
         <Link
           href="/"
-          className="inline-flex rounded-sm font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#596052] outline-none hover:text-[#82472f] focus-visible:ring-2 focus-visible:ring-[#8b4e32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f2eddf]"
+          className="inline-flex font-mono text-[10px] font-black uppercase tracking-[0.18em] text-[var(--ink)] underline decoration-2 underline-offset-4 outline-none hover:text-[var(--accent-deep)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]"
         >
-          ← All notes
+          ← Back to all copies
         </Link>
-        <article className="mt-10">
-          <header className="border-b border-[#858b78]/45 pb-9">
-            <time dateTime={post.publishedAt.toISOString()} className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#7f4b36]">
+        <article className="mt-9 rotate-[-0.12deg] border-2 border-[var(--line)] bg-[var(--sheet)] p-5 shadow-[8px_9px_0_var(--shadow)] sm:p-10">
+          <header className="border-b-4 border-[var(--line)] pb-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-black uppercase tracking-[0.18em]">
+              <time dateTime={post.publishedAt.toISOString()}>
               {formatPostDate(post.publishedAt)}
-            </time>
-            <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-[#242824] sm:text-6xl">{post.title}</h1>
-            {post.excerpt ? <p className="mt-6 max-w-2xl text-lg italic leading-8 text-[#5a6055]">{post.excerpt}</p> : null}
+              </time>
+              <span className="rotate-2 border-2 border-[var(--line)] bg-[var(--accent)] px-2 py-1 text-[#111] shadow-[2px_2px_0_var(--shadow)]">Working copy</span>
+            </div>
+            <h1 className="mt-7 font-sans text-5xl font-black uppercase leading-[0.9] tracking-[-0.07em] text-[var(--ink)] sm:text-7xl">{post.title}</h1>
+            {post.excerpt ? <p className="mt-6 max-w-2xl font-mono text-sm leading-6 text-[var(--muted)]">{post.excerpt}</p> : null}
           </header>
-          <div className="pt-7 text-[1.0625rem] sm:pt-10 sm:text-lg">
+          <div className="pt-7 text-base sm:pt-10 sm:text-lg">
             <SafeMarkdown markdown={post.markdown} />
           </div>
         </article>
