@@ -9,13 +9,13 @@ Yato's Notes is a Next.js App Router blog with public posts and a single owner s
 3. Run `npm run db:migrate` to apply the committed Drizzle migration.
 4. Start the app with `npm run dev`.
 
-Useful checks are `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
+Useful checks are `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`, and `npm run build`. Run `npx playwright install chromium` once before the browser suite. It starts its own local development server and uses an in-memory fixture; it never reads `DATABASE_URL` or requires an owner credential.
 
 ## Database and deployment
 
 The Drizzle schema lives in `src/db/schema.ts`; migrations are committed in `drizzle/`. After a schema change, run `npm run db:generate`, review the generated SQL, commit it, then run `npm run db:migrate` against the intended database.
 
-For Vercel, create a Neon database and set `DATABASE_URL`, `OWNER_EMAIL`, and `AUTH_SECRET` in the Vercel project environment variables. `DATABASE_URL` must be a PostgreSQL URL reachable from Vercel, typically Neon’s pooled URL with SSL enabled. Run `npm run db:migrate` with that production `DATABASE_URL` before using the deployment. Keep `OWNER_EMAIL` and `AUTH_SECRET` server-only; neither is exposed through a `NEXT_PUBLIC_` variable.
+For Vercel, set the production `DATABASE_URL`, `OWNER_EMAIL`, and `AUTH_SECRET` environment variables in the project settings. `DATABASE_URL` must be a PostgreSQL URL reachable from Vercel, typically Neon’s pooled URL with SSL enabled. Run `npm run db:migrate` with that production `DATABASE_URL` before using the deployment; the build command does not run migrations. Keep `OWNER_EMAIL` and `AUTH_SECRET` server-only; neither is exposed through a `NEXT_PUBLIC_` variable. Vercel can use the repository's default `npm run build` command and does not need a `vercel.json` file for this Next.js app.
 
 ## Server interfaces
 
