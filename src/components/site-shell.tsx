@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 type SiteShellProps = {
@@ -14,6 +15,14 @@ export function SiteShell({ children, owner = false }: SiteShellProps) {
             href={owner ? "/owner" : "/"}
             className="group inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[var(--ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]"
           >
+            <Image
+              src="/yato-logo.png"
+              alt="Yato's Notes"
+              width={48}
+              height={48}
+              priority
+              className="size-10 shrink-0 sm:size-12"
+            />
             <span className="font-sans text-2xl font-black uppercase leading-none tracking-[-0.06em] sm:text-4xl">Yato&apos;s Notes</span>
             <span className="font-mono text-[9px] font-black uppercase tracking-[0.24em] text-[var(--muted)]">
               {owner ? "private desk" : "poorly supervised archive"}
