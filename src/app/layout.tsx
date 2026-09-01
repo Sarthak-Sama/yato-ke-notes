@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-screen bg-[var(--paper)] font-serif text-[var(--ink)] antialiased">
         <ThemeToggle />
         {children}
+        <Analytics />
       </body>
     </html>
   );
